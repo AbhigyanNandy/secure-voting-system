@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Voter Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="navbar">
+        <h1>SecureVote</h1>
+        <div>
+            <a href="results.html">Results</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </div>
+    <div class="container">
+        <div id="message"></div>
+        <h2>Active Elections</h2>
+        <div id="electionList" class="candidates-grid"></div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        fetchVoterElections();
+    </script>
+</body>
+</html>

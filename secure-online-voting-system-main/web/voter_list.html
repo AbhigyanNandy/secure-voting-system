@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Voters List</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">🔒 SecureVote</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="admin_dashboard.html">Admin</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== VOTERS LIST ===== -->
+    <div class="auth-container" style="background-image: url('images/images.jpg');">
+        <div class="auth-overlay">
+            <div class="admin-container">
+                <div class="admin-header">
+                    <h1>📋 Registered Voters</h1>
+                    <p>Complete list of all registered voters</p>
+                </div>
+
+                <div id="message"></div>
+
+                <div class="admin-card">
+                    <div style="display:flex; gap:1rem; margin-bottom:1rem; flex-wrap:wrap;">
+                        <input type="text" id="searchInput" placeholder="Search by name, email, or voter ID..." 
+                               onkeyup="filterVoters()" class="form-input" style="flex:1; min-width:200px;" />
+                        <button onclick="fetchVoters()" class="btn-primary">Refresh</button>
+                    </div>
+
+                    <div style="overflow-x:auto;">
+                        <table class="admin-table" id="votersTable">
+                            <thead>
+                                <tr><th>ID</th><th>Name</th><th>Email</th><th>Voter ID</th><th>Status</th></tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🔒 SecureVote</h3>
+                    <p>Secure & Transparent Online Voting Platform</p>
+                    <p>Your Vote Matters. Make It Count.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="register.html">Register</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>📧 support@securevote.com</li>
+                        <li>📞 +1 (555) 123-4567</li>
+                        <li>📍 New York, USA</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#">📘</a>
+                        <a href="#">🐦</a>
+                        <a href="#">📸</a>
+                        <a href="#">🔗</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SecureVote. All Rights Reserved. | Made with ❤️ for Democracy</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof fetchVoters === 'function') {
+                fetchVoters();
+            }
+        });
+    </script>
+</body>
+</html>

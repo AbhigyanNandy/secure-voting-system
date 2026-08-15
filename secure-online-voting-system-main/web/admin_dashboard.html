@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">🔒 SecureVote</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="admin_dashboard.html" class="active">Admin</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== ADMIN DASHBOARD ===== -->
+    <div class="auth-container" style="background-image: url('images/images.jpg');">
+        <div class="auth-overlay">
+            <div class="admin-container">
+                <div class="admin-header">
+                    <h1>🗳️ Election Commission Admin</h1>
+                    <p>Manage elections, candidates, and voters</p>
+                </div>
+
+                <div id="message"></div>
+
+                <!-- Elections Section -->
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h2>📋 Elections</h2>
+                        <button onclick="showCreateElectionForm()" class="btn-primary">+ New Election</button>
+                    </div>
+                    
+                    <div id="electionForm" style="display:none; margin:1rem 0; padding:1rem; background:#f8f9fa; border-radius:8px;">
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                            <input type="text" id="electionTitle" placeholder="Election Title" class="form-input" />
+                            <input type="text" id="electionDesc" placeholder="Description" class="form-input" />
+                        </div>
+                        <div style="display:flex; gap:1rem; margin-top:0.5rem;">
+                            <select id="electionStatus" class="form-input" style="flex:1;">
+                                <option value="UPCOMING">Upcoming</option>
+                                <option value="ACTIVE">Active</option>
+                                <option value="COMPLETED">Completed</option>
+                            </select>
+                            <button onclick="createElection()" class="btn-primary">Create Election</button>
+                        </div>
+                    </div>
+
+                    <div style="overflow-x:auto;">
+                        <table class="admin-table" id="electionsTable">
+                            <thead>
+                                <tr><th>ID</th><th>Title</th><th>Status</th><th>Candidates</th><th>Votes</th><th>Actions</th></tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Candidates Section -->
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h2>👥 Manage Candidates</h2>
+                        <div style="display:flex; gap:1rem; align-items:center;">
+                            <select id="candidateElectionSelect" onchange="loadCandidatesForAdmin()" class="form-input">
+                                <option value="">Select Election</option>
+                            </select>
+                            <button onclick="showAddCandidateForm()" class="btn-primary">+ Add Candidate</button>
+                        </div>
+                    </div>
+
+                    <div id="candidateForm" style="display:none; margin:1rem 0; padding:1rem; background:#f8f9fa; border-radius:8px;">
+                        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem;">
+                            <input type="text" id="candidateName" placeholder="Candidate Name" class="form-input" />
+                            <input type="text" id="candidateParty" placeholder="Party" class="form-input" />
+                            <input type="text" id="candidateSymbol" placeholder="Symbol (emoji)" class="form-input" />
+                        </div>
+                        <button onclick="addCandidate()" class="btn-primary" style="margin-top:0.5rem;">Add Candidate</button>
+                    </div>
+
+                    <div style="overflow-x:auto;">
+                        <table class="admin-table" id="candidatesTable">
+                            <thead>
+                                <tr><th>ID</th><th>Name</th><th>Party</th><th>Symbol</th><th>Votes</th><th>Action</th></tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Voters Link -->
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <h2>📊 Voters</h2>
+                        <a href="voters_list.html" class="btn-primary">View All Voters</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>🔒 SecureVote</h3>
+                    <p>Secure & Transparent Online Voting Platform</p>
+                    <p>Your Vote Matters. Make It Count.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="register.html">Register</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>📧 support@securevote.com</li>
+                        <li>📞 +1 (555) 123-4567</li>
+                        <li>📍 New York, USA</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#">📘</a>
+                        <a href="#">🐦</a>
+                        <a href="#">📸</a>
+                        <a href="#">🔗</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 SecureVote. All Rights Reserved. | Made with ❤️ for Democracy</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Load admin data
+        if (typeof loadAdminElections === 'function') {
+            loadAdminElections();
+        }
+    </script>
+</body>
+</html>

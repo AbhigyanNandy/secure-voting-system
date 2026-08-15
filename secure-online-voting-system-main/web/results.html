@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Results</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="navbar">
+        <h1>Election Results</h1>
+        <div>
+            <a href="vote.html">Vote</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </div>
+    <div class="container">
+        <div id="message"></div>
+        <select id="electionSelect" onchange="fetchResults()"></select>
+        <div class="chart-container">
+            <canvas id="resultsChart"></canvas>
+        </div>
+        <div id="resultsContainer"></div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        loadElectionDropdown();
+        setInterval(fetchResults, 5000);
+    </script>
+</body>
+</html>
